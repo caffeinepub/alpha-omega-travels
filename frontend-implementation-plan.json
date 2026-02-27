@@ -1,0 +1,90 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Dubai Attractions — Unique Images & Content (Step 1 of 2)",
+  "requirements": [
+    {
+      "id": "REQ-77",
+      "summary": "Generate 10 unique static image assets for Dubai sightseeing attractions with descriptive filenames",
+      "acceptanceCriteria": [
+        "Exactly 10 unique image files are present under frontend/public/assets/generated/ with dubai-attraction-specific filenames",
+        "No two Dubai attraction image filenames are identical",
+        "All image files are valid and renderable in the browser"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/dubai-burj-khalifa.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Burj Khalifa tower against a clear blue sky, iconic full-height view. This image will be referenced by the Burj Khalifa attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-dubai-mall.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Dubai Mall interior with fountain and luxury retail atrium. This image will be referenced by the Dubai Mall attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-palm-jumeirah.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Palm Jumeirah aerial view showing the palm-shaped island. This image will be referenced by the Palm Jumeirah attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-desert-safari.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Desert Safari scene with golden sand dunes at sunset and a 4x4 vehicle. This image will be referenced by the Desert Safari attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-dubai-frame.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Dubai Frame landmark building framing the old and new city skyline. This image will be referenced by the Dubai Frame attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-gold-souk.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Gold Souk market alley glittering with gold jewelry displays. This image will be referenced by the Gold Souk attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-burj-al-arab.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Burj Al Arab hotel sail-shaped exterior rising from the sea. This image will be referenced by the Burj Al Arab attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-dubai-creek.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Dubai Creek traditional waterway with wooden abra boats and heritage buildings. This image will be referenced by the Dubai Creek attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-miracle-garden.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Dubai Miracle Garden colorful floral archways and flower sculptures. This image will be referenced by the Miracle Garden attraction card in Dubai.tsx."
+        },
+        {
+          "path": "frontend/public/assets/generated/dubai-atlantis-palm.dim_800x500.png",
+          "operation": "create",
+          "description": "Generate image asset: Atlantis The Palm resort exterior with water park slides visible. This image will be referenced by the Atlantis The Palm attraction card in Dubai.tsx."
+        }
+      ]
+    },
+    {
+      "id": "REQ-78",
+      "summary": "Update Dubai.tsx so each attraction card references its unique static image and displays INR entry fee information",
+      "acceptanceCriteria": [
+        "Every Dubai attraction card renders its image visibly in the browser with no broken image icons",
+        "Each attraction card image src matches an actual file in frontend/public/assets/generated/",
+        "No two attraction cards share the same image filename",
+        "Every attraction description contains an INR entry fee line (e.g., 'Entry: approx. ₹1,200 per person' or 'Entry: Free')"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/destinations/Dubai.tsx",
+          "operation": "modify",
+          "description": "Update the 10 Dubai sightseeing attraction cards in the attractions section. For each of the 10 attractions (Burj Khalifa, Dubai Mall, Palm Jumeirah, Desert Safari, Dubai Frame, Gold Souk, Burj Al Arab, Dubai Creek, Miracle Garden, Atlantis The Palm), update the image src to reference the corresponding unique static asset from frontend/public/assets/generated/ (e.g., dubai-burj-khalifa.dim_800x500.png). Add an INR entry fee line to each attraction's description text (e.g., 'Entry: approx. ₹2,500 per person' or 'Entry: Free' for attractions without fees). Do not modify the hotel listings section — hotels are scoped to Step 2."
+        },
+        {
+          "path": "frontend/src/constants/images.ts",
+          "operation": "modify",
+          "description": "Add 10 new named constants for the Dubai attraction images: DUBAI_BURJ_KHALIFA, DUBAI_DUBAI_MALL, DUBAI_PALM_JUMEIRAH, DUBAI_DESERT_SAFARI, DUBAI_FRAME, DUBAI_GOLD_SOUK, DUBAI_BURJ_AL_ARAB, DUBAI_CREEK, DUBAI_MIRACLE_GARDEN, and DUBAI_ATLANTIS_PALM. Map each constant to its corresponding workspace file path under frontend/public/assets/generated/ (e.g., '/assets/generated/dubai-burj-khalifa.dim_800x500.png'). These constants will be imported and used by Dubai.tsx for type-safe image references."
+        }
+      ]
+    }
+  ]
+}

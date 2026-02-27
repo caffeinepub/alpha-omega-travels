@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Golden/Amber primary */
+    --primary: 0.72 0.16 68;
+    --primary-foreground: 0.15 0.02 68;
+
+    /* Deep Teal secondary */
+    --secondary: 0.38 0.08 195;
+    --secondary-foreground: 0.97 0.01 195;
+
+    /* Warm off-white background */
+    --background: 0.98 0.01 80;
+    --foreground: 0.18 0.03 60;
+
+    /* Card */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.03 60;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.03 60;
+
+    /* Muted */
+    --muted: 0.94 0.02 80;
+    --muted-foreground: 0.52 0.04 60;
+
+    /* Accent - warm amber light */
+    --accent: 0.94 0.06 80;
+    --accent-foreground: 0.18 0.03 60;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Border / Input */
+    --border: 0.88 0.03 80;
+    --input: 0.88 0.03 80;
+    --ring: 0.72 0.16 68;
+
+    /* Chart */
+    --chart-1: 0.72 0.16 68;
+    --chart-2: 0.38 0.08 195;
+    --chart-3: 0.55 0.12 140;
+    --chart-4: 0.65 0.18 40;
+    --chart-5: 0.48 0.14 220;
+
+    /* Sidebar */
+    --sidebar: 0.18 0.04 195;
+    --sidebar-foreground: 0.97 0.01 80;
+    --sidebar-primary: 0.72 0.16 68;
+    --sidebar-primary-foreground: 0.15 0.02 68;
+    --sidebar-accent: 0.28 0.06 195;
+    --sidebar-accent-foreground: 0.97 0.01 80;
+    --sidebar-border: 0.28 0.06 195;
+    --sidebar-ring: 0.72 0.16 68;
+
+    /* Custom brand tokens */
+    --gold: 0.72 0.16 68;
+    --gold-light: 0.88 0.12 80;
+    --gold-dark: 0.52 0.14 60;
+    --teal: 0.38 0.08 195;
+    --teal-light: 0.55 0.08 195;
+    --teal-dark: 0.25 0.07 195;
+    --warm-white: 0.98 0.01 80;
+    --warm-cream: 0.94 0.03 80;
+  }
+
+  .dark {
+    --background: 0.14 0.03 195;
+    --foreground: 0.96 0.01 80;
+    --card: 0.18 0.04 195;
+    --card-foreground: 0.96 0.01 80;
+    --popover: 0.22 0.05 195;
+    --popover-foreground: 0.96 0.01 80;
+    --primary: 0.78 0.16 68;
+    --primary-foreground: 0.12 0.02 68;
+    --secondary: 0.28 0.06 195;
+    --secondary-foreground: 0.96 0.01 80;
+    --muted: 0.22 0.05 195;
+    --muted-foreground: 0.65 0.04 195;
+    --accent: 0.28 0.06 195;
+    --accent-foreground: 0.96 0.01 80;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.78 0.16 68;
+    --sidebar: 0.12 0.03 195;
+    --sidebar-foreground: 0.96 0.01 80;
+    --sidebar-primary: 0.78 0.16 68;
+    --sidebar-primary-foreground: 0.12 0.02 68;
+    --sidebar-accent: 0.22 0.05 195;
+    --sidebar-accent-foreground: 0.96 0.01 80;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.78 0.16 68;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+
+  .text-teal {
+    color: oklch(var(--teal));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+
+  .bg-teal {
+    background-color: oklch(var(--teal));
+  }
+
+  .bg-teal-dark {
+    background-color: oklch(var(--teal-dark));
+  }
+
+  .bg-warm-cream {
+    background-color: oklch(var(--warm-cream));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  .border-teal {
+    border-color: oklch(var(--teal));
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-2 shadow-xl;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      oklch(0.14 0.04 195 / 0.3) 0%,
+      oklch(0.14 0.04 195 / 0.6) 50%,
+      oklch(0.14 0.04 195 / 0.85) 100%
+    );
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, oklch(0.72 0.16 68), oklch(0.62 0.14 55));
+  }
+
+  .teal-gradient {
+    background: linear-gradient(135deg, oklch(0.38 0.08 195), oklch(0.28 0.07 195));
+  }
+
+  .section-divider {
+    height: 4px;
+    background: linear-gradient(90deg, oklch(0.72 0.16 68), oklch(0.38 0.08 195), oklch(0.72 0.16 68));
+  }
+}

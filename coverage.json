@@ -1,0 +1,77 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T18:29:16.991Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-77",
+        "summary": "Generate 10 unique static image assets for Dubai sightseeing attractions — one each for: Burj Khalifa, Dubai Mall, Palm Jumeirah, Desert Safari, Dubai Frame, Gold Souk, Burj Al Arab, Dubai Creek, Miracle Garden, and Atlantis The Palm. Place all images under frontend/public/assets/generated/ with descriptive, unique filenames (e.g., dubai-burj-khalifa.dim_800x500.png). No two attraction images may share the same filename.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/dubai-burj-khalifa.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-dubai-mall.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-palm-jumeirah.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-desert-safari.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-dubai-frame.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-gold-souk.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-burj-al-arab.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-dubai-creek.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-miracle-garden.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-atlantis-palm.dim_800x500.png"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/dubai-burj-khalifa.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-dubai-mall.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-palm-jumeirah.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-desert-safari.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-gold-souk.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-burj-al-arab.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-miracle-garden.dim_800x500.png",
+          "frontend/public/assets/generated/dubai-atlantis-palm.dim_800x500.png"
+        ]
+      },
+      {
+        "id": "REQ-78",
+        "summary": "Update frontend/src/pages/destinations/Dubai.tsx so that each of the 10 sightseeing attraction cards references its own uniquely named static image asset from frontend/public/assets/generated/ (matching the files generated in REQ-77). Each attraction's <img> src must point to an existing file — no broken paths or placeholder references. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,200 per person'; free attractions must display 'Entry: Free').",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/destinations/Dubai.tsx",
+          "frontend/src/constants/images.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/destinations/Dubai.tsx",
+          "frontend/src/constants/images.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/dubai-atlantis-palm.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-burj-al-arab.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-burj-khalifa.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-creek.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-desert-safari.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-dubai-mall.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-frame.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-gold-souk.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-miracle-garden.dim_800x500.png",
+    "frontend/public/assets/generated/dubai-palm-jumeirah.dim_800x500.png",
+    "frontend/src/constants/images.ts",
+    "frontend/src/pages/destinations/Dubai.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "build_request",
+  "title": "Dubai Attractions — Unique Images & Content (Step 1 of 2)",
+  "projectName": "Alpha Omega Travels",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-77",
+      "text": "Generate 10 unique static image assets for Dubai sightseeing attractions — one each for: Burj Khalifa, Dubai Mall, Palm Jumeirah, Desert Safari, Dubai Frame, Gold Souk, Burj Al Arab, Dubai Creek, Miracle Garden, and Atlantis The Palm. Place all images under frontend/public/assets/generated/ with descriptive, unique filenames (e.g., dubai-burj-khalifa.dim_800x500.png). No two attraction images may share the same filename.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-prev"
+        ],
+        "quotes": [
+          "First build — Dubai attractions only (images + content)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Exactly 10 unique image files are present under frontend/public/assets/generated/ with dubai-attraction-specific filenames",
+        "No two Dubai attraction image filenames are identical",
+        "All image files are valid and renderable in the browser"
+      ]
+    },
+    {
+      "id": "REQ-78",
+      "text": "Update frontend/src/pages/destinations/Dubai.tsx so that each of the 10 sightseeing attraction cards references its own uniquely named static image asset from frontend/public/assets/generated/ (matching the files generated in REQ-77). Each attraction's <img> src must point to an existing file — no broken paths or placeholder references. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,200 per person'; free attractions must display 'Entry: Free').",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-prev"
+        ],
+        "quotes": [
+          "Dubai attractions only (images + content)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Every Dubai attraction card renders its image visibly in the browser with no broken image icons",
+        "Each attraction card image src matches an actual file in frontend/public/assets/generated/",
+        "No two attraction cards share the same image filename",
+        "Every attraction description contains an INR entry fee line (e.g., 'Entry: approx. ₹1,200 per person' or 'Entry: Free')"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify hotel listings or hotel images on Dubai.tsx in this build — hotels are scoped to Step 2",
+    "Do not touch any other destination detail pages in this build",
+    "All images must be placed under frontend/public/assets/generated/ only",
+    "Keep deployment size small — only Dubai attraction images and Dubai.tsx attraction section changes"
+  ],
+  "nonGoals": [
+    "Dubai hotel images and hotel card updates (deferred to Step 2)",
+    "Changes to any other destination pages (Japan, Singapore, Hong Kong, Bangkok, Thailand, Bali, Maldives, Sri Lanka, South Korea)",
+    "Changes to routing, navigation, or Layout components",
+    "Backend changes"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Burj Khalifa tower against a clear blue sky, iconic full-height view (dubai-burj-khalifa.dim_800x500.png)",
+      "Dubai Mall interior with fountain and luxury retail atrium (dubai-dubai-mall.dim_800x500.png)",
+      "Palm Jumeirah aerial view showing the palm-shaped island (dubai-palm-jumeirah.dim_800x500.png)",
+      "Desert Safari scene with golden sand dunes at sunset and a 4x4 vehicle (dubai-desert-safari.dim_800x500.png)",
+      "Dubai Frame landmark building framing the old and new city skyline (dubai-frame.dim_800x500.png)",
+      "Gold Souk market alley glittering with gold jewelry displays (dubai-gold-souk.dim_800x500.png)",
+      "Burj Al Arab hotel sail-shaped exterior rising from the sea (dubai-burj-al-arab.dim_800x500.png)",
+      "Dubai Creek traditional waterway with wooden abra boats and heritage buildings (dubai-creek.dim_800x500.png)",
+      "Dubai Miracle Garden colorful floral archways and flower sculptures (dubai-miracle-garden.dim_800x500.png)",
+      "Atlantis The Palm resort exterior with water park slides visible (dubai-atlantis-palm.dim_800x500.png)"
+    ],
+    "edits": []
+  }
+}

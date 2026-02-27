@@ -1,0 +1,26 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T18:29:16.986Z",
+  "summary": "The diff modifies Dubai.tsx to include 10 attraction cards with unique image references and INR entry fees, and updates images.ts to include 10 new Dubai attraction image constants. However, no actual image files were added under frontend/public/assets/generated/ — the diff shows 0 added files, meaning the physical PNG assets required by REQ-77 are not present in the diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-77",
+      "requirement": "Generate 10 unique static image assets for Dubai sightseeing attractions and place them under frontend/public/assets/generated/ with descriptive, unique filenames (e.g., dubai-burj-khalifa.dim_800x500.png).",
+      "reason": "The diff reports 'Added: 0' files. No image files were added to frontend/public/assets/generated/. While images.ts references these paths and Dubai.tsx uses them, the actual PNG assets (dubai-burj-khalifa.dim_800x500.png, dubai-dubai-mall.dim_800x500.png, dubai-palm-jumeirah.dim_800x500.png, dubai-desert-safari.dim_800x500.png, dubai-frame.dim_800x500.png, dubai-gold-souk.dim_800x500.png, dubai-burj-al-arab.dim_800x500.png, dubai-creek.dim_800x500.png, dubai-miracle-garden.dim_800x500.png, dubai-atlantis-palm.dim_800x500.png) are not present in the diff.",
+      "evidence": [
+        "frontend/public/assets/generated/",
+        "frontend/src/constants/images.ts",
+        "frontend/src/pages/destinations/Dubai.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.9,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/constants/images.ts",
+    "frontend/src/pages/destinations/Dubai.tsx",
+    "project_state.json"
+  ]
+}

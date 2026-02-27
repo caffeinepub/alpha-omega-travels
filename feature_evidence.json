@@ -1,0 +1,42 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-generate-10-unique-static-image-assets-for-dubai-sightseeing-attractions-one-each-for-burj-khalifa-dubai-mall-palm-jumeirah-desert-safari-dubai-frame-gold-souk-burj-al-arab-dubai-creek-miracle-garden-and-atlantis-the-palm-place-all-images-under-frontend-public-assets-generated-with-descriptive-unique-filenames-e-g-dubai-burj-khalifa-dim-800x500-png-no-two-attraction-images-may-share-the-same-filename",
+      "featureTitle": "Generate 10 unique static image assets for Dubai sightseeing attractions — one each for: Burj Khalifa, Dubai Mall, Palm Jumeirah, Desert Safari, Dubai Frame, Gold Souk, Burj Al Arab, Dubai Creek, Miracle Garden, and Atlantis The Palm. Place all images under frontend/public/assets/generated/ with descriptive, unique filenames (e.g., dubai-burj-khalifa.dim_800x500.png). No two attraction images may share the same filename.",
+      "files": [],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-77"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-frontend-src-pages-destinations-dubai-tsx-so-that-each-of-the-10-sightseeing-attraction-cards-references-its-own-uniquely-named-static-image-asset-from-frontend-public-assets-generated-matching-the-files-generated-in-req-77-each-attraction-s-img-src-must-point-to-an-existing-file-no-broken-paths-or-placeholder-references-each-attraction-description-must-also-include-an-approximate-entry-fee-in-inr-e-g-entry-approx-1-200-per-person-free-attractions-must-display-entry-free",
+      "featureTitle": "Update frontend/src/pages/destinations/Dubai.tsx so that each of the 10 sightseeing attraction cards references its own uniquely named static image asset from frontend/public/assets/generated/ (matching the files generated in REQ-77). Each attraction's <img> src must point to an existing file — no broken paths or placeholder references. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,200 per person'; free attractions must display 'Entry: Free').",
+      "files": [
+        "frontend/src/constants/images.ts",
+        "frontend/src/pages/destinations/Dubai.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "blob-storage@4.0.0"
+      ],
+      "testIds": [
+        "REQ-78"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

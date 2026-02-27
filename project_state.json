@@ -1,0 +1,714 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 27,
+  "summary": "Travel agency website for Alpha Omega Travels based in Pradhikaran Nigdi Pune. Features domestic tours (Kashmir, Shimla, Kullu Manali, Chandigarh, Delhi, Bangalore, Mysore, Ooty, Kodaikanal, Goa specialty) and international tours (Singapore, Hong Kong, Japan, Dubai, Maldives, Sri Lanka, Thailand, South Korea, Bangkok, Bali). Tour types include couple tours, family tours, group tours, adventure tours, and honeymoon packages across all categories from Economy to Ultra Luxury. Each international destination will have detailed pages: top 7 attractions with photos, best 5 hotels (economy to 5-star with tariffs and photos), best time to visit, weather/climate info, best local food joints/restaurants/outlets, available cab services, and a prompt to contact via WhatsApp/call/email for itinerary guidance. Contact: travelsalphaomega@gmail.com, +917757903972 (also WhatsApp).",
+  "architectural_notes": [
+    "Static website (HTML/CSS/JS) for Alpha Omega Travels — no backend required unless enquiry form is added",
+    "Brand identity: Alpha Omega Travels, Pradhikaran Nigdi Pune, travelsalphaomega@gmail.com, +917757903972",
+    "WhatsApp number +917757903972 should be integrated as a clickable WhatsApp link (wa.me) on the contact page and optionally as a floating WhatsApp button",
+    "Each international destination page requires: top 7 attractions (with images), hotels by category (economy to 5-star, with tariffs and images), best time to visit, weather/climate section, food joints/restaurants, cab services, and a WhatsApp/call/email CTA for itinerary support",
+    "Large multi-destination updates should be split into smaller builds (few destinations at a time) to avoid build size/budget limit errors",
+    "Photo fixes for destination pages must be done in batches of 2-3 pages per build to avoid exceeding the deployment budget limit",
+    "Dubai page fixes must be split into two builds: (1) attractions only, then (2) hotels only — to stay within deployment size limits"
+  ],
+  "known_issues": [
+    "Destination detail pages (Japan, Dubai, etc.) reported as not working by the user in Version 4",
+    "Deployment failed when attempting to update all 10 destination pages simultaneously — build size exceeded limit",
+    "Attraction and hotel photos are not appearing on Japan, Singapore, and Hong Kong destination detail pages after Version 7 update",
+    "Attraction and hotel photos still not fully visible on Japan and Singapore pages after Version 9 fix — requires further audit and correction of image paths/assets"
+  ],
+  "isFixRequest": true,
+  "imageRequirements": "## Required Images\n- Burj Khalifa tower against a clear blue sky, iconic full-height view (dubai-burj-khalifa.dim_800x500.png)\n- Dubai Mall interior with fountain and luxury retail atrium (dubai-dubai-mall.dim_800x500.png)\n- Palm Jumeirah aerial view showing the palm-shaped island (dubai-palm-jumeirah.dim_800x500.png)\n- Desert Safari scene with golden sand dunes at sunset and a 4x4 vehicle (dubai-desert-safari.dim_800x500.png)\n- Dubai Frame landmark building framing the old and new city skyline (dubai-frame.dim_800x500.png)\n- Gold Souk market alley glittering with gold jewelry displays (dubai-gold-souk.dim_800x500.png)\n- Burj Al Arab hotel sail-shaped exterior rising from the sea (dubai-burj-al-arab.dim_800x500.png)\n- Dubai Creek traditional waterway with wooden abra boats and heritage buildings (dubai-creek.dim_800x500.png)\n- Dubai Miracle Garden colorful floral archways and flower sculptures (dubai-miracle-garden.dim_800x500.png)\n- Atlantis The Palm resort exterior with water park slides visible (dubai-atlantis-palm.dim_800x500.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-visually-rich-homepage-with-a-full-width-hero-banner-featuring-a-compelling-travel-themed-headline-and-tagline-a-brief-about-us-section-for-alpha-omega-travels-pradhikaran-nigdi-pune-and-highlight-cards-for-top-destinations-and-tour-categories",
+      "title": "Create a visually rich homepage with a full-width hero banner featuring a compelling travel-themed headline and tagline, a brief 'About Us' section for Alpha Omega Travels (Pradhikaran Nigdi, Pune), and highlight cards for top destinations and tour categories.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-domestic-tours-section-page-listing-all-domestic-destinations-kashmir-shimla-kullu-manali-chandigarh-delhi-bangalore-mysore-ooty-kodaikanal-and-goa-goa-marked-as-a-specialty-each-destination-should-have-a-card-with-a-destination-image-name-and-a-short-description",
+      "title": "Create a Domestic Tours section/page listing all domestic destinations: Kashmir, Shimla, Kullu Manali, Chandigarh, Delhi, Bangalore, Mysore, Ooty, Kodaikanal, and Goa (Goa marked as a specialty). Each destination should have a card with a destination image, name, and a short description.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-international-tours-section-page-listing-singapore-hong-kong-and-japan-as-specialty-international-destinations-each-destination-should-have-a-card-with-an-image-name-and-a-short-description",
+      "title": "Create an International Tours section/page listing Singapore, Hong Kong, and Japan as specialty international destinations. Each destination should have a card with an image, name, and a short description.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-tour-categories-packages-section-page-showcasing-couple-tours-family-tours-group-tours-adventure-tours-and-honeymoon-packages-each-category-should-have-a-distinct-icon-or-illustration-a-name-and-a-short-description",
+      "title": "Create a Tour Categories/Packages section/page showcasing: Couple Tours, Family Tours, Group Tours, Adventure Tours, and Honeymoon Packages. Each category should have a distinct icon or illustration, a name, and a short description.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-contact-page-displaying-the-company-s-email-travelsalphaomega-gmail-com-phone-number-917757903972-and-location-pradhikaran-nigdi-pune-include-a-simple-inquiry-contact-form-with-fields-for-name-email-phone-destination-of-interest-and-message",
+      "title": "Create a Contact page displaying the company's email (travelsalphaomega@gmail.com), phone number (+917757903972), and location (Pradhikaran Nigdi, Pune). Include a simple inquiry/contact form with fields for Name, Email, Phone, Destination of Interest, and Message.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-warm-vibrant-travel-inspired-visual-theme-across-the-entire-website-use-rich-golden-amber-and-deep-teal-as-primary-accent-colors-with-warm-off-white-backgrounds-an-elegant-serif-or-semi-serif-font-for-headings-and-a-clean-sans-serif-for-body-text-use-full-bleed-imagery-smooth-card-hover-animations-and-a-sticky-responsive-navigation-bar-with-the-company-logo-name",
+      "title": "Apply a warm, vibrant travel-inspired visual theme across the entire website: use rich golden/amber and deep teal as primary accent colors with warm off-white backgrounds, an elegant serif or semi-serif font for headings, and a clean sans-serif for body text. Use full-bleed imagery, smooth card hover animations, and a sticky responsive navigation bar with the company logo/name.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-render-all-generated-destination-and-hero-images-as-static-assets-from-frontend-public-assets-generated-and-reference-them-in-the-respective-destination-cards-and-hero-banner",
+      "title": "Render all generated destination and hero images as static assets from frontend/public/assets/generated and reference them in the respective destination cards and hero banner.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-whatsapp-contact-number-917757903972-to-the-website-display-a-whatsapp-icon-link-in-the-top-contact-info-bar-in-layout-tsx-on-the-contact-page-alongside-the-phone-number-and-add-a-floating-whatsapp-button-bottom-right-corner-that-opens-https-wa-me-917757903972-in-a-new-tab-use-the-brand-s-gold-teal-theme-for-the-floating-button",
+      "title": "Add WhatsApp contact number +917757903972 to the website: display a WhatsApp icon/link in the top contact info bar in Layout.tsx, on the Contact page alongside the phone number, and add a floating WhatsApp button (bottom-right corner) that opens 'https://wa.me/917757903972' in a new tab. Use the brand's gold/teal theme for the floating button.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-dubai-maldives-sri-lanka-thailand-south-korea-bangkok-and-bali-as-new-international-tour-destinations-on-the-international-tours-page-each-destination-must-have-a-card-with-a-destination-image-name-and-a-short-description-consistent-with-the-existing-card-style-used-for-singapore-hong-kong-and-japan-singapore-hong-kong-and-japan-should-remain-marked-as-specialty-destinations",
+      "title": "Add Dubai, Maldives, Sri Lanka, Thailand, South Korea, Bangkok, and Bali as new international tour destinations on the International Tours page. Each destination must have a card with a destination image, name, and a short description consistent with the existing card style used for Singapore, Hong Kong, and Japan. Singapore, Hong Kong, and Japan should remain marked as specialty destinations.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-messaging-across-the-website-that-tour-packages-are-available-across-all-categories-from-economy-to-ultra-luxury-display-this-on-the-tour-categories-page-e-g-as-a-banner-or-subtitle-on-the-home-page-s-about-us-or-tour-type-section-and-in-the-hero-intro-area-of-the-international-and-domestic-tours-pages",
+      "title": "Add messaging across the website that tour packages are available across all categories from Economy to Ultra Luxury. Display this on the Tour Categories page (e.g., as a banner or subtitle), on the Home page's About Us or tour-type section, and in the hero/intro area of the International and Domestic Tours pages.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-singapore-including-top-7-attractions-with-photos-best-5-hotels-categorized-from-economy-to-5-star-one-per-category-with-tariffs-and-photos-best-time-to-visit-weather-climate-overview-best-local-food-joints-restaurants-outlets-all-available-cab-services-and-a-contact-prompt-encouraging-visitors-to-reach-out-via-whatsapp-917757903972-phone-or-email-for-full-itinerary-guidance-and-support",
+      "title": "Create a dedicated detail page for Singapore including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab services, and a contact prompt encouraging visitors to reach out via WhatsApp (+917757903972), phone, or email for full itinerary guidance and support.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-japan-including-top-7-attractions-with-photos-best-5-hotels-categorized-from-economy-to-5-star-one-per-category-with-tariffs-and-photos-best-time-to-visit-weather-climate-overview-best-local-food-joints-restaurants-outlets-all-available-cab-transport-services-and-a-contact-prompt-for-full-itinerary-guidance-via-whatsapp-phone-email",
+      "title": "Create a dedicated detail page for Japan including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-hong-kong-including-top-7-attractions-with-photos-best-5-hotels-categorized-from-economy-to-5-star-one-per-category-with-tariffs-and-photos-best-time-to-visit-weather-climate-overview-best-local-food-joints-restaurants-outlets-all-available-cab-transport-services-and-a-contact-prompt-for-full-itinerary-guidance-via-whatsapp-phone-email",
+      "title": "Create a dedicated detail page for Hong Kong including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-dubai-including-top-7-attractions-with-photos-best-5-hotels-categorized-from-economy-to-5-star-one-per-category-with-tariffs-and-photos-best-time-to-visit-weather-climate-overview-best-local-food-joints-restaurants-outlets-all-available-cab-transport-services-and-a-contact-prompt-for-full-itinerary-guidance-via-whatsapp-phone-email",
+      "title": "Create a dedicated detail page for Dubai including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-bangkok-including-top-7-attractions-with-photos-best-5-hotels-categorized-from-economy-to-5-star-one-per-category-with-tariffs-and-photos-best-time-to-visit-weather-climate-overview-best-local-food-joints-restaurants-outlets-all-available-cab-transport-services-and-a-contact-prompt-for-full-itinerary-guidance-via-whatsapp-phone-email",
+      "title": "Create a dedicated detail page for Bangkok including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-thailand-including-top-7-attractions-with-photos-best-5-hotels-categorized-from-economy-to-5-star-one-per-category-with-tariffs-and-photos-best-time-to-visit-weather-climate-overview-best-local-food-joints-restaurants-outlets-all-available-cab-transport-services-and-a-contact-prompt-for-full-itinerary-guidance-via-whatsapp-phone-email",
+      "title": "Create a dedicated detail page for Thailand including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-bali-including-top-7-attractions-with-photos-best-5-hotels-categorized-from-economy-to-5-star-one-per-category-with-tariffs-and-photos-best-time-to-visit-weather-climate-overview-best-local-food-joints-restaurants-outlets-all-available-cab-transport-services-and-a-contact-prompt-for-full-itinerary-guidance-via-whatsapp-phone-email",
+      "title": "Create a dedicated detail page for Bali including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-each-international-destination-detail-page-must-include-a-prominent-consistently-styled-section-at-the-bottom-that-says-for-proper-guidance-support-and-full-itinerary-details-please-contact-us-on-whatsapp-call-or-email-us-include-clickable-whatsapp-link-https-wa-me-917757903972-phone-number-917757903972-and-email-travelsalphaomega-gmail-com",
+      "title": "Each international destination detail page must include a prominent, consistently styled section at the bottom that says: 'For proper guidance, support, and full itinerary details, please contact us on WhatsApp, call, or email us.' Include clickable WhatsApp link (https://wa.me/917757903972), phone number (+917757903972), and email (travelsalphaomega@gmail.com).",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-japan-destination-detail-page-frontend-src-pages-destinations-japan-tsx-to-include-a-comprehensive-list-of-all-major-sightseeing-attractions-minimum-10-15-across-tokyo-kyoto-osaka-and-other-key-cities-each-with-a-photo-and-short-description-at-least-one-hotel-per-category-budget-economy-mid-range-superior-deluxe-5-star-luxury-with-approximate-tariffs-per-night-and-a-photo-a-best-restaurants-food-joints-section-listing-iconic-local-diners-ramen-shops-sushi-bars-izakayas-and-food-markets-with-descriptions-a-getting-around-section-listing-all-available-transport-options-shinkansen-bullet-trains-local-metro-subway-jr-pass-buses-taxis-airport-limousine-buses-rental-cars-and-cycling-and-a-best-time-to-visit-section-with-month-by-month-seasonal-highlights-cherry-blossom-in-march-april-autumn-foliage-in-november-summer-festivals-winter-snow-retain-the-existing-destinationcontactcta-at-the-bottom",
+      "title": "Enhance the Japan destination detail page (frontend/src/pages/destinations/Japan.tsx) to include: a comprehensive list of ALL major sightseeing attractions (minimum 10–15) across Tokyo, Kyoto, Osaka, and other key cities, each with a photo and short description; at least one hotel per category (Budget/Economy, Mid-range, Superior, Deluxe, 5-Star Luxury) with approximate tariffs per night and a photo; a 'Best Restaurants & Food Joints' section listing iconic local diners, ramen shops, sushi bars, izakayas, and food markets with descriptions; a 'Getting Around' section listing ALL available transport options (Shinkansen bullet trains, local metro/subway, JR Pass, buses, taxis, airport limousine buses, rental cars, and cycling); and a 'Best Time to Visit' section with month-by-month seasonal highlights (Cherry Blossom in March–April, autumn foliage in November, summer festivals, winter snow). Retain the existing DestinationContactCTA at the bottom.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-with-the-same-comprehensive-structure-10-sightseeing-attractions-with-photos-and-descriptions-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-tariffs-and-photos-best-food-joints-hawker-centres-restaurants-section-at-least-6-entries-all-transport-options-mrt-buses-taxis-grab-cable-car-river-cruises-airport-express-and-best-months-seasons-to-visit-with-details-on-weather-and-festivals",
+      "title": "Enhance the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx) with the same comprehensive structure: 10+ sightseeing attractions with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best food joints/hawker centres/restaurants section (at least 6 entries); all transport options (MRT, buses, taxis, Grab, cable car, river cruises, airport express); and best months/seasons to visit with details on weather and festivals.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-hong-kong-destination-detail-page-frontend-src-pages-destinations-hongkong-tsx-with-10-sightseeing-attractions-with-photos-and-descriptions-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-tariffs-and-photos-best-local-food-joints-dim-sum-restaurants-street-food-section-at-least-6-entries-all-transport-options-mtr-trams-ding-ding-buses-minibuses-ferries-star-ferry-taxis-airport-express-and-best-months-seasons-to-visit-with-weather-and-festival-details",
+      "title": "Enhance the Hong Kong destination detail page (frontend/src/pages/destinations/HongKong.tsx) with: 10+ sightseeing attractions with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best local food joints/dim sum restaurants/street food section (at least 6 entries); all transport options (MTR, trams/ding ding, buses, minibuses, ferries/Star Ferry, taxis, Airport Express); and best months/seasons to visit with weather and festival details.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-dubai-destination-detail-page-frontend-src-pages-destinations-dubai-tsx-with-10-sightseeing-attractions-with-photos-and-descriptions-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-tariffs-and-photos-best-dining-restaurant-food-court-section-at-least-6-entries-all-transport-options-dubai-metro-rta-buses-taxis-careem-uber-water-taxis-abra-monorail-dubai-tram-and-best-months-seasons-to-visit",
+      "title": "Enhance the Dubai destination detail page (frontend/src/pages/destinations/Dubai.tsx) with: 10+ sightseeing attractions with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best dining/restaurant/food court section (at least 6 entries); all transport options (Dubai Metro, RTA buses, taxis, Careem/Uber, water taxis/Abra, monorail, Dubai tram); and best months/seasons to visit.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-bangkok-destination-detail-page-frontend-src-pages-destinations-bangkok-tsx-with-10-sightseeing-attractions-with-photos-and-descriptions-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-tariffs-and-photos-best-street-food-restaurant-food-market-section-at-least-6-entries-all-transport-options-bts-skytrain-mrt-buses-tuk-tuks-river-boats-chao-phraya-express-taxis-grab-airport-rail-link-and-best-months-seasons-to-visit",
+      "title": "Enhance the Bangkok destination detail page (frontend/src/pages/destinations/Bangkok.tsx) with: 10+ sightseeing attractions with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best street food/restaurant/food market section (at least 6 entries); all transport options (BTS Skytrain, MRT, buses, tuk-tuks, river boats/Chao Phraya Express, taxis, Grab, airport rail link); and best months/seasons to visit.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-thailand-destination-detail-page-frontend-src-pages-destinations-thailand-tsx-with-10-sightseeing-attractions-across-bangkok-chiang-mai-phuket-krabi-and-pattaya-with-photos-and-descriptions-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-tariffs-and-photos-best-thai-food-restaurants-street-food-section-at-least-6-entries-all-transport-options-bts-skytrain-mrt-minivans-songthaew-long-tail-boats-ferries-tuk-tuks-taxis-grab-and-best-months-seasons-to-visit-with-festival-highlights",
+      "title": "Enhance the Thailand destination detail page (frontend/src/pages/destinations/Thailand.tsx) with: 10+ sightseeing attractions across Bangkok, Chiang Mai, Phuket, Krabi, and Pattaya with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best Thai food restaurants/street food section (at least 6 entries); all transport options (BTS Skytrain, MRT, minivans/songthaew, long-tail boats, ferries, tuk-tuks, taxis, Grab); and best months/seasons to visit with festival highlights.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enhance-the-bali-destination-detail-page-frontend-src-pages-destinations-bali-tsx-with-10-sightseeing-attractions-across-ubud-seminyak-kuta-uluwatu-and-nusa-dua-with-photos-and-descriptions-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-tariffs-and-photos-best-local-warung-restaurant-food-market-section-at-least-6-entries-all-transport-options-private-drivers-chartered-cars-taxis-gojek-grab-bikes-and-cars-shuttle-buses-scooter-rentals-airport-fast-boat-to-islands-and-best-months-seasons-to-visit-with-dry-vs-wet-season-context",
+      "title": "Enhance the Bali destination detail page (frontend/src/pages/destinations/Bali.tsx) with: 10+ sightseeing attractions across Ubud, Seminyak, Kuta, Uluwatu, and Nusa Dua with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best local warung/restaurant/food market section (at least 6 entries); all transport options (private drivers/chartered cars, taxis, GoJek/Grab bikes and cars, shuttle buses, scooter rentals, airport fast boat to islands); and best months/seasons to visit with dry vs. wet season context.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-international-tours-page-frontend-src-pages-internationaltours-tsx-has-destination-cards-for-maldives-sri-lanka-and-south-korea-that-include-a-clearly-visible-view-details-or-explore-button-linking-to-their-newly-created-detail-pages-consistent-with-the-existing-card-style-used-for-other-international-destinations",
+      "title": "Ensure the International Tours page (frontend/src/pages/InternationalTours.tsx) has destination cards for Maldives, Sri Lanka, and South Korea that include a clearly visible 'View Details' or 'Explore' button linking to their newly created detail pages, consistent with the existing card style used for other international destinations.",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-and-fix-the-routing-configuration-in-frontend-src-app-tsx-to-ensure-all-existing-international-destination-detail-pages-japan-singapore-hong-kong-dubai-bangkok-thailand-bali-are-correctly-registered-as-routes-and-navigable-from-their-respective-cards-on-the-international-tours-page-verify-that-each-route-path-matches-exactly-the-link-href-used-in-the-destination-cards",
+      "title": "Audit and fix the routing configuration in frontend/src/App.tsx to ensure all existing international destination detail pages (Japan, Singapore, Hong Kong, Dubai, Bangkok, Thailand, Bali) are correctly registered as routes and navigable from their respective cards on the International Tours page. Verify that each route path matches exactly the link href used in the destination cards.",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-each-destination-card-on-the-international-tours-page-frontend-src-pages-internationaltours-tsx-includes-a-clearly-visible-view-details-or-explore-button-each-button-must-link-to-the-correct-route-path-for-that-destination-s-detail-page-this-applies-to-all-10-international-destinations-singapore-hong-kong-japan-dubai-bangkok-thailand-bali-maldives-sri-lanka-and-south-korea",
+      "title": "Ensure each destination card on the International Tours page (frontend/src/pages/InternationalTours.tsx) includes a clearly visible 'View Details' or 'Explore' button. Each button must link to the correct route path for that destination's detail page. This applies to all 10 international destinations: Singapore, Hong Kong, Japan, Dubai, Bangkok, Thailand, Bali, Maldives, Sri Lanka, and South Korea.",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-maldives-at-frontend-src-pages-destinations-maldives-tsx-include-10-sightseeing-attractions-and-experiences-overwater-bungalows-coral-reef-snorkeling-mal-city-tour-local-island-visits-dolphin-watching-whale-shark-encounters-sandbanks-etc-each-with-a-photo-and-short-description-at-least-one-hotel-resort-per-category-budget-guesthouse-mid-range-superior-deluxe-5-star-overwater-resort-with-approximate-tariffs-per-night-in-inr-usd-and-a-photo-a-best-local-food-spots-restaurants-caf-s-section-with-at-least-5-entries-and-descriptions-all-transport-options-seaplane-transfers-speedboat-transfers-local-ferries-domestic-flights-dhoni-boat-rides-a-best-months-seasons-to-visit-section-with-weather-context-dry-season-november-april-wet-season-may-october-and-the-destinationcontactcta-component-at-the-bottom-register-the-route-destinations-maldives-in-app-tsx",
+      "title": "Create a dedicated detail page for Maldives at frontend/src/pages/destinations/Maldives.tsx. Include: 10+ sightseeing attractions and experiences (overwater bungalows, coral reef snorkeling, Malé city tour, local island visits, dolphin watching, whale shark encounters, sandbanks, etc.) each with a photo and short description; at least one hotel/resort per category (Budget Guesthouse, Mid-range, Superior, Deluxe, 5-Star Overwater Resort) with approximate tariffs per night in INR/USD and a photo; a best local food spots/restaurants/cafés section with at least 5 entries and descriptions; all transport options (seaplane transfers, speedboat transfers, local ferries, domestic flights, dhoni boat rides); a best months/seasons to visit section with weather context (dry season November–April, wet season May–October); and the DestinationContactCTA component at the bottom. Register the route /destinations/maldives in App.tsx.",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-sri-lanka-at-frontend-src-pages-destinations-srilanka-tsx-include-10-sightseeing-attractions-across-colombo-kandy-sigiriya-ella-galle-and-trincomalee-each-with-a-photo-and-short-description-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-approximate-tariffs-per-night-in-inr-usd-and-a-photo-a-best-local-food-spots-restaurants-street-food-section-with-at-least-5-entries-and-descriptions-all-transport-options-buses-trains-tuk-tuks-taxis-pickme-uber-hired-cars-coastal-ferries-a-best-months-seasons-to-visit-section-with-monsoon-context-southwest-monsoon-may-september-northeast-monsoon-october-january-and-the-destinationcontactcta-component-at-the-bottom-register-the-route-destinations-sri-lanka-in-app-tsx",
+      "title": "Create a dedicated detail page for Sri Lanka at frontend/src/pages/destinations/SriLanka.tsx. Include: 10+ sightseeing attractions across Colombo, Kandy, Sigiriya, Ella, Galle, and Trincomalee each with a photo and short description; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with approximate tariffs per night in INR/USD and a photo; a best local food spots/restaurants/street food section with at least 5 entries and descriptions; all transport options (buses, trains, tuk-tuks, taxis, PickMe/Uber, hired cars, coastal ferries); a best months/seasons to visit section with monsoon context (southwest monsoon May–September, northeast monsoon October–January); and the DestinationContactCTA component at the bottom. Register the route /destinations/sri-lanka in App.tsx.",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-detail-page-for-south-korea-at-frontend-src-pages-destinations-southkorea-tsx-include-10-sightseeing-attractions-across-seoul-busan-jeju-island-gyeongju-and-incheon-each-with-a-photo-and-short-description-at-least-one-hotel-per-category-budget-mid-range-superior-deluxe-5-star-with-approximate-tariffs-per-night-in-inr-usd-and-a-photo-a-best-korean-restaurants-street-food-pojangmacha-section-with-at-least-6-entries-and-descriptions-all-transport-options-seoul-metro-ktx-high-speed-rail-intercity-buses-taxis-kakao-t-app-t-money-card-jeju-domestic-flights-a-best-months-seasons-to-visit-section-including-cherry-blossom-season-march-april-and-autumn-foliage-october-november-and-the-destinationcontactcta-component-at-the-bottom-register-the-route-destinations-south-korea-in-app-tsx",
+      "title": "Create a dedicated detail page for South Korea at frontend/src/pages/destinations/SouthKorea.tsx. Include: 10+ sightseeing attractions across Seoul, Busan, Jeju Island, Gyeongju, and Incheon each with a photo and short description; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with approximate tariffs per night in INR/USD and a photo; a best Korean restaurants/street food/pojangmacha section with at least 6 entries and descriptions; all transport options (Seoul Metro, KTX high-speed rail, intercity buses, taxis, Kakao T app, T-money card, Jeju domestic flights); a best months/seasons to visit section including cherry blossom season (March–April) and autumn foliage (October–November); and the DestinationContactCTA component at the bottom. Register the route /destinations/south-korea in App.tsx.",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-all-international-destination-detail-pages-japan-singapore-hong-kong-dubai-bangkok-thailand-bali-maldives-sri-lanka-south-korea-so-that-each-sightseeing-attraction-has-a-unique-specific-photo-relevant-to-that-attraction-e-g-mount-fuji-photo-for-mount-fuji-burj-khalifa-photo-for-burj-khalifa-no-two-attractions-on-the-same-page-should-share-the-same-image-each-attraction-image-must-be-referenced-from-a-uniquely-named-static-asset-under-frontend-public-assets-generated",
+      "title": "Update all international destination detail pages (Japan, Singapore, Hong Kong, Dubai, Bangkok, Thailand, Bali, Maldives, Sri Lanka, South Korea) so that each sightseeing attraction has a unique, specific photo relevant to that attraction (e.g., Mount Fuji photo for Mount Fuji, Burj Khalifa photo for Burj Khalifa). No two attractions on the same page should share the same image. Each attraction image must be referenced from a uniquely named static asset under frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-unique-hotel-photo-to-each-hotel-listing-on-all-international-destination-detail-pages-japan-singapore-hong-kong-dubai-bangkok-thailand-bali-maldives-sri-lanka-south-korea-each-hotel-card-must-display-a-photo-representative-of-that-specific-hotel-or-its-category-e-g-budget-hostel-luxury-resort-hotel-images-must-be-referenced-from-uniquely-named-static-assets-under-frontend-public-assets-generated",
+      "title": "Add a unique hotel photo to each hotel listing on all international destination detail pages (Japan, Singapore, Hong Kong, Dubai, Bangkok, Thailand, Bali, Maldives, Sri Lanka, South Korea). Each hotel card must display a photo representative of that specific hotel or its category (e.g., budget hostel, luxury resort). Hotel images must be referenced from uniquely named static assets under frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-distance-from-transport-information-to-each-hotel-listing-on-all-international-destination-detail-pages-japan-singapore-hong-kong-dubai-bangkok-thailand-bali-maldives-sri-lanka-south-korea-each-hotel-description-must-include-a-clear-line-such-as-x-min-walk-y-km-from-nearest-metro-bts-mrt-bus-train-station-name-using-accurate-and-contextually-appropriate-transport-modes-for-that-destination",
+      "title": "Add distance-from-transport information to each hotel listing on all international destination detail pages (Japan, Singapore, Hong Kong, Dubai, Bangkok, Thailand, Bali, Maldives, Sri Lanka, South Korea). Each hotel description must include a clear line such as 'X min walk / Y km from [nearest Metro/BTS/MRT/Bus/Train Station name]', using accurate and contextually appropriate transport modes for that destination.",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-tentative-cost-in-inr-to-the-description-of-each-sightseeing-attraction-on-all-international-destination-detail-pages-japan-singapore-hong-kong-dubai-bangkok-thailand-bali-maldives-sri-lanka-south-korea-the-cost-should-be-displayed-as-an-approximate-entry-fee-or-activity-cost-per-person-in-indian-rupees-e-g-entry-approx-1-200-per-person-for-free-attractions-display-entry-free",
+      "title": "Add a tentative cost in INR to the description of each sightseeing attraction on all international destination detail pages (Japan, Singapore, Hong Kong, Dubai, Bangkok, Thailand, Bali, Maldives, Sri Lanka, South Korea). The cost should be displayed as an approximate entry fee or activity cost per person in Indian Rupees (e.g., 'Entry: approx. ₹1,200 per person'). For free attractions, display 'Entry: Free'.",
+      "reqIds": [
+        "REQ-43"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-japan-destination-detail-page-frontend-src-pages-destinations-japan-tsx-so-that-every-sightseeing-attraction-has-a-uniquely-named-static-image-referenced-from-frontend-public-assets-generated-no-two-attractions-may-share-the-same-image-filename-each-attraction-description-must-also-include-an-approximate-entry-fee-in-inr-e-g-entry-approx-1-200-per-person-free-attractions-must-say-entry-free",
+      "title": "Update the Japan destination detail page (frontend/src/pages/destinations/Japan.tsx) so that every sightseeing attraction has a uniquely named static image referenced from frontend/public/assets/generated/ — no two attractions may share the same image filename. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,200 per person'; free attractions must say 'Entry: Free').",
+      "reqIds": [
+        "REQ-44"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-japan-destination-detail-page-frontend-src-pages-destinations-japan-tsx-so-that-every-hotel-listing-has-a-unique-photo-referenced-from-a-uniquely-named-static-asset-under-frontend-public-assets-generated-each-hotel-description-must-also-include-a-distance-from-transport-line-e-g-5-min-walk-0-4-km-from-shinjuku-station-jr-tokyo-metro",
+      "title": "Update the Japan destination detail page (frontend/src/pages/destinations/Japan.tsx) so that every hotel listing has a unique photo referenced from a uniquely named static asset under frontend/public/assets/generated/. Each hotel description must also include a distance-from-transport line (e.g., '5 min walk / 0.4 km from Shinjuku Station (JR/Tokyo Metro)').",
+      "reqIds": [
+        "REQ-45"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-so-that-every-sightseeing-attraction-has-a-uniquely-named-static-image-referenced-from-frontend-public-assets-generated-no-two-attractions-may-share-the-same-image-filename-each-attraction-description-must-also-include-an-approximate-entry-fee-in-inr-e-g-entry-approx-1-500-per-person-free-attractions-must-say-entry-free",
+      "title": "Update the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx) so that every sightseeing attraction has a uniquely named static image referenced from frontend/public/assets/generated/ — no two attractions may share the same image filename. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,500 per person'; free attractions must say 'Entry: Free').",
+      "reqIds": [
+        "REQ-46"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-so-that-every-hotel-listing-has-a-unique-photo-referenced-from-a-uniquely-named-static-asset-under-frontend-public-assets-generated-each-hotel-description-must-also-include-a-distance-from-transport-line-e-g-3-min-walk-0-2-km-from-bayfront-mrt-station",
+      "title": "Update the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx) so that every hotel listing has a unique photo referenced from a uniquely named static asset under frontend/public/assets/generated/. Each hotel description must also include a distance-from-transport line (e.g., '3 min walk / 0.2 km from Bayfront MRT Station').",
+      "reqIds": [
+        "REQ-47"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-hong-kong-destination-detail-page-frontend-src-pages-destinations-hongkong-tsx-so-that-every-sightseeing-attraction-has-a-uniquely-named-static-image-referenced-from-frontend-public-assets-generated-no-two-attractions-may-share-the-same-image-filename-each-attraction-description-must-also-include-an-approximate-entry-fee-in-inr-e-g-entry-approx-900-per-person-free-attractions-must-say-entry-free",
+      "title": "Update the Hong Kong destination detail page (frontend/src/pages/destinations/HongKong.tsx) so that every sightseeing attraction has a uniquely named static image referenced from frontend/public/assets/generated/ — no two attractions may share the same image filename. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹900 per person'; free attractions must say 'Entry: Free').",
+      "reqIds": [
+        "REQ-48"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-hong-kong-destination-detail-page-frontend-src-pages-destinations-hongkong-tsx-so-that-every-hotel-listing-has-a-unique-photo-referenced-from-a-uniquely-named-static-asset-under-frontend-public-assets-generated-each-hotel-description-must-also-include-a-distance-from-transport-line-e-g-4-min-walk-0-3-km-from-tsim-sha-tsui-mtr-station",
+      "title": "Update the Hong Kong destination detail page (frontend/src/pages/destinations/HongKong.tsx) so that every hotel listing has a unique photo referenced from a uniquely named static asset under frontend/public/assets/generated/. Each hotel description must also include a distance-from-transport line (e.g., '4 min walk / 0.3 km from Tsim Sha Tsui MTR Station').",
+      "reqIds": [
+        "REQ-49"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-attraction-photos-not-appearing-on-the-japan-destination-detail-page-frontend-src-pages-destinations-japan-tsx-ensure-every-sightseeing-attraction-card-renders-its-image-using-a-valid-img-tag-or-equivalent-referencing-its-uniquely-named-static-asset-under-frontend-public-assets-generated-the-image-must-be-visible-in-the-browser-broken-image-links-missing-src-attributes-or-incorrect-paths-must-be-resolved",
+      "title": "Fix attraction photos not appearing on the Japan destination detail page (frontend/src/pages/destinations/Japan.tsx). Ensure every sightseeing attraction card renders its image using a valid <img> tag (or equivalent) referencing its uniquely named static asset under frontend/public/assets/generated/. The image must be visible in the browser — broken image links, missing src attributes, or incorrect paths must be resolved.",
+      "reqIds": [
+        "REQ-50"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-hotel-photos-not-appearing-on-the-japan-destination-detail-page-frontend-src-pages-destinations-japan-tsx-ensure-every-hotel-listing-card-renders-its-image-using-a-valid-img-tag-referencing-its-uniquely-named-static-asset-under-frontend-public-assets-generated-broken-links-missing-src-attributes-or-incorrect-paths-must-be-resolved",
+      "title": "Fix hotel photos not appearing on the Japan destination detail page (frontend/src/pages/destinations/Japan.tsx). Ensure every hotel listing card renders its image using a valid <img> tag referencing its uniquely named static asset under frontend/public/assets/generated/. Broken links, missing src attributes, or incorrect paths must be resolved.",
+      "reqIds": [
+        "REQ-51"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-attraction-photos-not-appearing-on-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-ensure-every-sightseeing-attraction-card-renders-its-image-correctly-from-frontend-public-assets-generated-resolve-broken-paths-missing-src-values-or-incorrect-filenames",
+      "title": "Fix attraction photos not appearing on the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx). Ensure every sightseeing attraction card renders its image correctly from frontend/public/assets/generated/. Resolve broken paths, missing src values, or incorrect filenames.",
+      "reqIds": [
+        "REQ-52"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-hotel-photos-not-appearing-on-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-ensure-every-hotel-listing-card-renders-its-image-correctly-from-frontend-public-assets-generated",
+      "title": "Fix hotel photos not appearing on the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx). Ensure every hotel listing card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-53"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-attraction-photos-not-appearing-on-the-hong-kong-destination-detail-page-frontend-src-pages-destinations-hongkong-tsx-ensure-every-sightseeing-attraction-card-renders-its-image-correctly-from-frontend-public-assets-generated",
+      "title": "Fix attraction photos not appearing on the Hong Kong destination detail page (frontend/src/pages/destinations/HongKong.tsx). Ensure every sightseeing attraction card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-54"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-hotel-photos-not-appearing-on-the-hong-kong-destination-detail-page-frontend-src-pages-destinations-hongkong-tsx-ensure-every-hotel-listing-card-renders-its-image-correctly-from-frontend-public-assets-generated",
+      "title": "Fix hotel photos not appearing on the Hong Kong destination detail page (frontend/src/pages/destinations/HongKong.tsx). Ensure every hotel listing card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-55"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-attraction-and-hotel-photos-not-appearing-on-the-dubai-destination-detail-page-frontend-src-pages-destinations-dubai-tsx-ensure-every-attraction-and-hotel-card-renders-its-image-correctly-from-frontend-public-assets-generated-resolve-any-broken-paths-incorrect-filenames-or-missing-src-attributes",
+      "title": "Fix attraction and hotel photos not appearing on the Dubai destination detail page (frontend/src/pages/destinations/Dubai.tsx). Ensure every attraction and hotel card renders its image correctly from frontend/public/assets/generated/. Resolve any broken paths, incorrect filenames, or missing src attributes.",
+      "reqIds": [
+        "REQ-56"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-all-attraction-photos-not-appearing-on-the-japan-destination-detail-page-frontend-src-pages-destinations-japan-tsx-audit-every-sightseeing-attraction-card-s-image-src-ensure-each-references-a-valid-uniquely-named-static-asset-under-frontend-public-assets-generated-generate-any-missing-image-files-and-correct-any-broken-paths-missing-src-attributes-or-mismatched-filenames-so-that-all-attraction-images-are-visible-in-the-browser",
+      "title": "Fix all attraction photos not appearing on the Japan destination detail page (frontend/src/pages/destinations/Japan.tsx). Audit every sightseeing attraction card's image src — ensure each references a valid, uniquely named static asset under frontend/public/assets/generated/. Generate any missing image files and correct any broken paths, missing src attributes, or mismatched filenames so that all attraction images are visible in the browser.",
+      "reqIds": [
+        "REQ-64"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-all-hotel-photos-not-appearing-on-the-japan-destination-detail-page-frontend-src-pages-destinations-japan-tsx-audit-every-hotel-listing-card-s-image-src-ensure-each-references-a-valid-uniquely-named-static-asset-under-frontend-public-assets-generated-generate-any-missing-hotel-image-files-and-correct-any-broken-paths-missing-src-attributes-or-mismatched-filenames-so-that-all-hotel-images-are-visible-in-the-browser",
+      "title": "Fix all hotel photos not appearing on the Japan destination detail page (frontend/src/pages/destinations/Japan.tsx). Audit every hotel listing card's image src — ensure each references a valid, uniquely named static asset under frontend/public/assets/generated/. Generate any missing hotel image files and correct any broken paths, missing src attributes, or mismatched filenames so that all hotel images are visible in the browser.",
+      "reqIds": [
+        "REQ-65"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-all-attraction-photos-not-appearing-on-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-audit-every-sightseeing-attraction-card-s-image-src-ensure-each-references-a-valid-uniquely-named-static-asset-under-frontend-public-assets-generated-generate-any-missing-image-files-and-correct-any-broken-paths-missing-src-attributes-or-mismatched-filenames-so-that-all-attraction-images-are-visible-in-the-browser",
+      "title": "Fix all attraction photos not appearing on the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx). Audit every sightseeing attraction card's image src — ensure each references a valid, uniquely named static asset under frontend/public/assets/generated/. Generate any missing image files and correct any broken paths, missing src attributes, or mismatched filenames so that all attraction images are visible in the browser.",
+      "reqIds": [
+        "REQ-66"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-all-hotel-photos-not-appearing-on-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-audit-every-hotel-listing-card-s-image-src-ensure-each-references-a-valid-uniquely-named-static-asset-under-frontend-public-assets-generated-generate-any-missing-hotel-image-files-and-correct-any-broken-paths-missing-src-attributes-or-mismatched-filenames-so-that-all-hotel-images-are-visible-in-the-browser",
+      "title": "Fix all hotel photos not appearing on the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx). Audit every hotel listing card's image src — ensure each references a valid, uniquely named static asset under frontend/public/assets/generated/. Generate any missing hotel image files and correct any broken paths, missing src attributes, or mismatched filenames so that all hotel images are visible in the browser.",
+      "reqIds": [
+        "REQ-67"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-frontend-src-constants-images-ts-and-the-japan-and-singapore-destination-page-components-to-ensure-every-image-path-declared-in-attraction-and-hotel-data-arrays-resolves-to-an-actual-existing-file-in-frontend-public-assets-generated-any-path-that-does-not-resolve-to-a-real-file-must-be-corrected-to-match-a-generated-asset-filename",
+      "title": "Audit frontend/src/constants/images.ts and the Japan and Singapore destination page components to ensure every image path declared in attraction and hotel data arrays resolves to an actual existing file in frontend/public/assets/generated/. Any path that does not resolve to a real file must be corrected to match a generated asset filename.",
+      "reqIds": [
+        "REQ-68"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-all-10-international-destination-detail-pages-japan-singapore-hong-kong-dubai-bangkok-thailand-bali-maldives-sri-lanka-south-korea-and-identify-every-attraction-and-hotel-card-whose-image-is-not-rendering-for-each-broken-image-1-verify-the-image-file-actually-exists-under-frontend-public-assets-generated-2-generate-any-missing-image-assets-and-place-them-there-and-3-ensure-the-img-src-attribute-in-the-component-references-the-correct-existing-filename-no-attraction-or-hotel-card-across-any-of-these-pages-should-display-a-broken-image-in-the-browser",
+      "title": "Audit all 10 international destination detail pages (Japan, Singapore, Hong Kong, Dubai, Bangkok, Thailand, Bali, Maldives, Sri Lanka, South Korea) and identify every attraction and hotel card whose image is not rendering. For each broken image: (1) verify the image file actually exists under frontend/public/assets/generated/, (2) generate any missing image assets and place them there, and (3) ensure the <img> src attribute in the component references the correct, existing filename. No attraction or hotel card across any of these pages should display a broken image in the browser.",
+      "reqIds": [
+        "REQ-69"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-frontend-src-pages-destinations-singapore-tsx-and-frontend-src-constants-images-ts-to-produce-a-definitive-list-of-every-image-path-referenced-in-the-singapore-attraction-and-hotel-data-arrays-cross-check-each-path-against-files-actually-present-in-frontend-public-assets-generated-generate-any-missing-image-asset-files-and-place-them-in-frontend-public-assets-generated-correct-every-mismatched-placeholder-or-incorrect-path-in-singapore-tsx-and-images-ts-so-all-declared-image-paths-point-to-real-existing-files",
+      "title": "Audit frontend/src/pages/destinations/Singapore.tsx and frontend/src/constants/images.ts to produce a definitive list of every image path referenced in the Singapore attraction and hotel data arrays. Cross-check each path against files actually present in frontend/public/assets/generated/. Generate any missing image asset files and place them in frontend/public/assets/generated/. Correct every mismatched, placeholder, or incorrect path in Singapore.tsx and images.ts so all declared image paths point to real existing files.",
+      "reqIds": [
+        "REQ-71"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-renders-all-attraction-images-using-valid-img-tags-with-correct-src-attributes-pointing-to-existing-static-assets-under-frontend-public-assets-generated-each-attraction-description-must-include-an-approximate-entry-fee-in-inr-e-g-entry-approx-1-500-per-person-free-attractions-must-display-entry-free",
+      "title": "Ensure the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx) renders all attraction images using valid <img> tags with correct src attributes pointing to existing static assets under frontend/public/assets/generated/. Each attraction description must include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,500 per person'; free attractions must display 'Entry: Free').",
+      "reqIds": [
+        "REQ-72"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-singapore-destination-detail-page-frontend-src-pages-destinations-singapore-tsx-renders-all-hotel-listing-images-using-valid-img-tags-with-correct-src-attributes-pointing-to-existing-static-assets-under-frontend-public-assets-generated-each-hotel-description-must-include-a-distance-from-transport-line-e-g-3-min-walk-0-2-km-from-bayfront-mrt-station",
+      "title": "Ensure the Singapore destination detail page (frontend/src/pages/destinations/Singapore.tsx) renders all hotel listing images using valid <img> tags with correct src attributes pointing to existing static assets under frontend/public/assets/generated/. Each hotel description must include a distance-from-transport line (e.g., '3 min walk / 0.2 km from Bayfront MRT Station').",
+      "reqIds": [
+        "REQ-73"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-dubai-destination-detail-page-frontend-src-pages-destinations-dubai-tsx-so-that-every-sightseeing-attraction-has-a-uniquely-named-static-image-referenced-from-frontend-public-assets-generated-no-two-attractions-may-share-the-same-image-filename-each-attraction-description-must-also-include-an-approximate-entry-fee-in-inr-e-g-entry-approx-1-200-per-person-free-attractions-must-say-entry-free",
+      "title": "Update the Dubai destination detail page (frontend/src/pages/destinations/Dubai.tsx) so that every sightseeing attraction has a uniquely named static image referenced from frontend/public/assets/generated/ — no two attractions may share the same image filename. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,200 per person'; free attractions must say 'Entry: Free').",
+      "reqIds": [
+        "REQ-74"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-dubai-destination-detail-page-frontend-src-pages-destinations-dubai-tsx-so-that-every-hotel-listing-has-a-unique-photo-referenced-from-a-uniquely-named-static-asset-under-frontend-public-assets-generated-each-hotel-description-must-also-include-a-distance-from-transport-line-e-g-5-min-walk-0-4-km-from-union-metro-station-dubai-metro-red-line",
+      "title": "Update the Dubai destination detail page (frontend/src/pages/destinations/Dubai.tsx) so that every hotel listing has a unique photo referenced from a uniquely named static asset under frontend/public/assets/generated/. Each hotel description must also include a distance-from-transport line (e.g., '5 min walk / 0.4 km from Union Metro Station (Dubai Metro Red Line)').",
+      "reqIds": [
+        "REQ-75"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-all-required-unique-static-image-assets-for-dubai-sightseeing-attractions-minimum-10-unique-images-burj-khalifa-dubai-mall-palm-jumeirah-desert-safari-dubai-frame-gold-souk-burj-al-arab-dubai-creek-miracle-garden-atlantis-the-palm-and-hotel-category-images-5-unique-images-budget-mid-range-superior-deluxe-5-star-luxury-and-place-them-under-frontend-public-assets-generated-with-descriptive-unique-filenames-e-g-dubai-burj-khalifa-dim-800x500-png-dubai-hotel-budget-dim-800x500-png",
+      "title": "Generate all required unique static image assets for Dubai sightseeing attractions (minimum 10 unique images: Burj Khalifa, Dubai Mall, Palm Jumeirah, Desert Safari, Dubai Frame, Gold Souk, Burj Al Arab, Dubai Creek, Miracle Garden, Atlantis The Palm) and hotel category images (5 unique images: budget, mid-range, superior, deluxe, 5-star luxury) and place them under frontend/public/assets/generated/ with descriptive, unique filenames (e.g., dubai-burj-khalifa.dim_800x500.png, dubai-hotel-budget.dim_800x500.png).",
+      "reqIds": [
+        "REQ-76"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-10-unique-static-image-assets-for-dubai-sightseeing-attractions-one-each-for-burj-khalifa-dubai-mall-palm-jumeirah-desert-safari-dubai-frame-gold-souk-burj-al-arab-dubai-creek-miracle-garden-and-atlantis-the-palm-place-all-images-under-frontend-public-assets-generated-with-descriptive-unique-filenames-e-g-dubai-burj-khalifa-dim-800x500-png-no-two-attraction-images-may-share-the-same-filename",
+      "title": "Generate 10 unique static image assets for Dubai sightseeing attractions — one each for: Burj Khalifa, Dubai Mall, Palm Jumeirah, Desert Safari, Dubai Frame, Gold Souk, Burj Al Arab, Dubai Creek, Miracle Garden, and Atlantis The Palm. Place all images under frontend/public/assets/generated/ with descriptive, unique filenames (e.g., dubai-burj-khalifa.dim_800x500.png). No two attraction images may share the same filename.",
+      "reqIds": [
+        "REQ-77"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-src-pages-destinations-dubai-tsx-so-that-each-of-the-10-sightseeing-attraction-cards-references-its-own-uniquely-named-static-image-asset-from-frontend-public-assets-generated-matching-the-files-generated-in-req-77-each-attraction-s-img-src-must-point-to-an-existing-file-no-broken-paths-or-placeholder-references-each-attraction-description-must-also-include-an-approximate-entry-fee-in-inr-e-g-entry-approx-1-200-per-person-free-attractions-must-display-entry-free",
+      "title": "Update frontend/src/pages/destinations/Dubai.tsx so that each of the 10 sightseeing attraction cards references its own uniquely named static image asset from frontend/public/assets/generated/ (matching the files generated in REQ-77). Each attraction's <img> src must point to an existing file — no broken paths or placeholder references. Each attraction description must also include an approximate entry fee in INR (e.g., 'Entry: approx. ₹1,200 per person'; free attractions must display 'Entry: Free').",
+      "reqIds": [
+        "REQ-78"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Homepage with hero banner, tagline, and highlights of top destinations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Domestic tours section featuring Kashmir, Shimla, Kullu Manali, Chandigarh, Delhi, Bangalore, Mysore, Ooty, Kodaikanal, and Goa",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "International tours section featuring Singapore, Hong Kong, and Japan",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Tour categories page: couple tours, family tours, group tours, adventure tours, honeymoon packages",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Contact page with email (travelsalphaomega@gmail.com), phone (+917757903972), and location (Pradhikaran Nigdi, Pune)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement a backend actor to store and retrieve contact/inquiry form submissions with fields: name, email, phone, destinationOfInterest, message, and timestamp.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Add WhatsApp contact number +917757903972 to the website (contact page, floating button, or header)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add new international destinations: Dubai, Maldives, Sri Lanka, Thailand, South Korea, Bangkok, and Bali to the international tours section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Highlight that tour packages are available across all categories from Economy to Ultra Luxury",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add detailed pages for all international destinations (Singapore, Japan, Hong Kong, Bangkok, Thailand, Dubai, Maldives, Sri Lanka, South Korea, Bali): top 7 attractions with pics, best 5 hotels category-wise (economy to 5-star) with tariffs and pics, best time to visit, weather/climate info, best local food joints/restaurants/outlets, all available cab services, and a contact prompt (WhatsApp/call/email) for itinerary guidance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Create a dedicated detail page for Maldives including: top 7 attractions with photos, best 5 hotels/resorts categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/boat/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Create a dedicated detail page for Sri Lanka including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Create a dedicated detail page for South Korea including: top 7 attractions with photos, best 5 hotels categorized from economy to 5-star (one per category) with tariffs and photos, best time to visit, weather/climate overview, best local food joints/restaurants/outlets, all available cab/transport services, and a contact prompt for full itinerary guidance via WhatsApp/phone/email.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Update the International Tours page so that each destination card includes a 'View Details' or 'Explore' button linking to that destination's dedicated detail page. The card layout and existing styles should remain consistent.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Create a dedicated detail page for Maldives at frontend/src/pages/destinations/Maldives.tsx with: 10+ sightseeing attractions and experiences (overwater bungalows, coral reefs, Male city tour, local island visits, dolphin watching, etc.) with photos and descriptions; at least one hotel/resort per category (Budget Guesthouse, Mid-range, Superior, Deluxe, 5-Star Overwater Resort) with tariffs and photos; best local food spots/restaurants/cafés section (at least 5 entries); all transport options (seaplane transfers, speedboat transfers, local ferries, domestic flights, dhoni boat rides); and best months/seasons to visit. Include DestinationContactCTA at the bottom. Register this route in App.tsx.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "Create a dedicated detail page for Sri Lanka at frontend/src/pages/destinations/SriLanka.tsx with: 10+ sightseeing attractions across Colombo, Kandy, Sigiriya, Ella, Galle, and Trincomalee with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best local food spots/restaurants/street food section (at least 5 entries); all transport options (buses, trains, tuk-tuks, taxis, PickMe/Uber, hired cars, coastal ferries); and best months/seasons to visit with monsoon context. Include DestinationContactCTA at the bottom. Register this route in App.tsx.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Create a dedicated detail page for South Korea at frontend/src/pages/destinations/SouthKorea.tsx with: 10+ sightseeing attractions across Seoul, Busan, Jeju Island, Gyeongju, and Incheon with photos and descriptions; at least one hotel per category (Budget, Mid-range, Superior, Deluxe, 5-Star) with tariffs and photos; best Korean restaurants/street food/pojangmacha section (at least 6 entries); all transport options (Seoul Metro, KTX high-speed rail, buses, taxis, Kakao T, T-money card, jeju domestic flights); and best months/seasons to visit including cherry blossom and autumn foliage. Include DestinationContactCTA at the bottom. Register this route in App.tsx.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "Fix destination detail pages: each attraction should have a unique/specific photo (not all the same), hotels should also have photos, hotel descriptions should include distance from nearest metro/bus/train station, and each attraction description should include tentative cost in INR.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-45",
+      "summary": "Fix attraction and hotel photos not appearing on the Bangkok destination detail page (frontend/src/pages/destinations/Bangkok.tsx). Ensure every attraction and hotel card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-57"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-46",
+      "summary": "Fix attraction and hotel photos not appearing on the Thailand destination detail page (frontend/src/pages/destinations/Thailand.tsx). Ensure every attraction and hotel card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-58"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-47",
+      "summary": "Fix attraction and hotel photos not appearing on the Bali destination detail page (frontend/src/pages/destinations/Bali.tsx). Ensure every attraction and hotel card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-59"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-48",
+      "summary": "Fix attraction and hotel photos not appearing on the Maldives destination detail page (frontend/src/pages/destinations/Maldives.tsx). Ensure every attraction and hotel card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-60"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-49",
+      "summary": "Fix attraction and hotel photos not appearing on the Sri Lanka destination detail page (frontend/src/pages/destinations/SriLanka.tsx). Ensure every attraction and hotel card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-61"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-50",
+      "summary": "Fix attraction and hotel photos not appearing on the South Korea destination detail page (frontend/src/pages/destinations/SouthKorea.tsx). Ensure every attraction and hotel card renders its image correctly from frontend/public/assets/generated/.",
+      "reqIds": [
+        "REQ-62"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-51",
+      "summary": "Audit frontend/src/constants/images.ts and all destination detail page components to ensure that every image path used in attraction and hotel data arrays resolves to an actual file in frontend/public/assets/generated/. Generate any missing image assets and add them to that directory. Update any mismatched or placeholder filenames in the source code to match the actual generated asset filenames.",
+      "reqIds": [
+        "REQ-63"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-53",
+      "summary": "Audit frontend/src/constants/images.ts and all 10 destination detail page components (Japan.tsx, Singapore.tsx, HongKong.tsx, Dubai.tsx, Bangkok.tsx, Thailand.tsx, Bali.tsx, Maldives.tsx, SriLanka.tsx, SouthKorea.tsx) to produce a definitive list of every image path referenced in attraction and hotel data arrays. Cross-check each path against the files actually present in frontend/public/assets/generated/. Correct every mismatch, missing reference, or incorrect path in the source code so all declared image paths point to real existing files.",
+      "reqIds": [
+        "REQ-70"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Alpha Omega Travels",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
